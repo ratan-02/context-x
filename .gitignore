@@ -24,3 +24,8 @@ node_modules/
 .vercel
 .env*
 !.env.example
+
+__pycache__/
+*.pyc
+tests/external/**/private/
+tests/external/**/holdout*/

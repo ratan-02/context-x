@@ -108,3 +108,7 @@ Scoring uses 40 for the right decision plus the maximum of 120 × matching IDs /
 Synthetic samples are small. Model outputs and service availability vary. Extraction can miss relevant records, misread corrections or follow misleading text. The verifier establishes minimality relative to extracted candidates. Categories reduced to matching/nonmatching may mask distinctions. Equivalent policies, ambiguous scope, missing-policy packets and novel exception structures remain difficult. Search stops over 3,000 candidate sets per pruning step. Abuse controls are per instance, without a global budget. Use for the fictional competition only.
 
 Built with Codex following ChatGPT planning. Pre-existing components are Google's hosted Gemini Flash-Lite models, Node.js standard APIs, Vercel hosting/CLI and Git tooling. Prettier was used for formatting. Vanilla HTML, CSS and JavaScript, no runtime npm dependencies, pretrained local models or starter templates. The demo and scoring rules come from [Klymb Context War](https://www.klymb.ai/learn/hackathon).
+
+## Independent team testing
+
+See [TESTING_GUIDE.md](TESTING_GUIDE.md) for the isolated Vercel deployment, fork workflow and evaluator. Use the testing branches for black-box work. The testing-v1 tag and testing deployment must remain fixed while main evolves. Run `python -B tests/test_external.py` to check the external evaluator locally.

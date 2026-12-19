@@ -641,3 +641,36 @@ Source 8e77e373af9bb7221a022042530587679c81a8d7 uses the V5 prompt with the addi
 | First attempts across successive builds | 27 | 21 | 14 | 80.36 | 1 | 2244 |
 | Final deployment regression | 27 | 27 | 27 | 100.00 | 0 | 2043 |
 The final production homepage returned HTTP 200 and the official demo returned eligible with D1, D3 and D5. All 27 repeated live cases returned HTTP 200 and exact proofs. The original unseen attempts include the failed requests above.
+
+## Independent team testing setup
+
+User prompt excerpts, quoted verbatim:
+
+> Prepare the existing project for parallel cross-model testing immediately.
+>
+> Do not provide existing expected test answers to independent testers.
+>
+> Neon teammate:
+>
+> - Generate 30 adversarial cases.
+> - Test misleading records, outdated policies, corrections, contradictions, distractors and prompt injection.
+> - Submit fixtures, testing scripts and NEON_TEST_REPORT.md.
+>
+> Claude teammate:
+>
+> - Generate 30 independent reasoning cases.
+> - Test complex conditions, exceptions, alternative eligibility paths and minimal evidence selection.
+> - Perform a read-only code audit after black-box testing.
+> - Submit fixtures, testing scripts and CLAUDE_AUDIT_REPORT.md.
+>
+> Each teammate should retain five additional private cases for final holdout evaluation.
+>
+> Neither teammate should modify production code or merge directly into main.
+
+Tagged testing-v1 at 553ba2b212172caef35037444e718127dd2c03da. Only documentation and measurements differ from deployed source 8e77e37. Published an independent CLI deployment at https://context-x-testing-v1.vercel.app with its own Vercel project and the existing server-side Gemini credential. This shares provider quota. The production project was left alone.
+
+The two testing branches start with a standalone kit, without the project's prior answer keys or source history. Both cloned successfully without credentials. The repository remains public, so independence also relies on testers avoiding main until black-box results are locked. Use forks and PRs targeting the assigned testing branch. Main requires one approval for non-admin changes. Admin bypass remains available to the maintainer.
+
+Preflight only. HTTP 200 for the homepage and four anonymous requests, including the official demo, equal-authority corrections, a compound exception and a partial correction. All four had valid two-field responses and exact proofs, with latencies 1790, 2115, 1804 and 1855 ms. The last used the new Python tester. No personal tester key was used. Private server paths returned 404. The 48 existing tests and four new offline evaluator tests passed. No runtime prompt change, independent teammate results or measured model improvement in this setup step. No testing PRs were open at the check.
+
+When reports arrive, inspect fixtures as data, verify the proposed minimum proofs, reproduce failures against the frozen baseline, then implement general fixes only on main. Record actual model prompts, changed references, failures and before/after measurements here. Do not execute untrusted contributor scripts or publish held-out cases.
