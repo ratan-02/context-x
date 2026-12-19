@@ -1,0 +1,13 @@
+{"name":"F1 same-side conflict (7.8 vs 8.1, need >=7.0)","out":{"decision":"insufficient_info","evidence":["D1","D2","D3"]}}
+{"name":"F1b same-side conflict (6.1 vs 6.4, need >=7.0)","out":{"decision":"insufficient_info","evidence":["D1","D2","D3"]}}
+{"name":"F2 eligible proof needing 6 records","out":{"thrown":"Failure","status":422,"message":"No complete proof within five records."}}
+{"name":"F3 value absent from cited source still proves eligibility","out":{"decision":"eligible","evidence":["D1","D2"]}}
+{"name":"F4a bundled sources [2,3] in one observation","out":{"decision":"eligible","evidence":["D1","D2","D3"]}}
+{"name":"F4b same facts as separate observations","out":{"decision":"eligible","evidence":["D1","D2"]}}
+{"name":"F5a flattened OR [cgpa>=8.5, cgpa>=7.0, paper]","out":{"decision":"eligible","evidence":["D1","D2"]}}
+{"name":"F5b correct CNF (cgpa>=8.5 OR cgpa>=7.0) AND (cgpa>=8.5 OR paper)","out":{"decision":"insufficient_info","evidence":["D1","D2","D3","D4"]}}
+{"name":"F6a markNames with \"(roll ...)\" in question","out":"Registrar: Meera Iyer Sharma has CGPA 6.1."}
+{"name":"F6b markNames without roll number","out":"Registrar: [different student: Sharma] has CGPA 6.1."}
+{"name":"F7 truncated JSON","out":{"status":502,"message":"Invalid or unavailable Gemini response.","gemini_calls":1}}
+{"name":"F7 out-of-range position","out":{"status":502,"message":"Unusable reasoning response.","gemini_calls":1}}
+{"name":"F8 first call times out, retry succeeds","out":{"decision":"eligible","evidence":["D1","D3"]},"gemini_calls":2,"elapsed_ms":10002}
