@@ -4,7 +4,7 @@
 
 [Live application](https://context-x-iota.vercel.app) · [POST endpoint](https://context-x-iota.vercel.app/api/context-war)
 
-Vercel production runs source commit [8e77e373af9bb7221a022042530587679c81a8d7](https://github.com/ratan-02/context-x/commit/8e77e373af9bb7221a022042530587679c81a8d7). The subsequent documentation-only commit records the live URL, source hash and verification results. Anonymous production checks returned HTTP 200 for the homepage and all three decision classes. The demo returned eligible with D1, D3 and D5.
+Vercel production runs source commit [9a296c7af0b7d3950ee9a51177794e401baef288](https://github.com/ratan-02/context-x/commit/9a296c7af0b7d3950ee9a51177794e401baef288) (deployed as `dpl_97f2jkQBa9Q5zqPC6uwUASK19LJE`). The subsequent documentation-only commit records the live URL, source hash and external verification results. Anonymous production checks returned HTTP 200 for `/`, `/app.js`, `/style.css` and `/sample.json`, HTTP 404 for `/.env.local` and `/lib/gemini.js`, HTTP 400/405/415 for invalid requests, and HTTP 200 with 100/100 exact answers on the official `nexa-01` demo (`["D1","D3","D5"]`), `claude-002` (`["D2","D3","D7"]`), `claude-003` (`["D1","D7","D16","D17"]`) and `claude-004` (`["D2","D7","D25","D29"]`). Subsequent live checks on `claude-024` and fresh unseen packets hit HTTP 429 (`Gemini rate limit reached. Retry later.`) on the shared Gemini quota.
 
 **Context War** asks which five records, or fewer, prove whether a student qualifies for a placement drive. This app reads the entire fictional packet of 30 records. The interface accepts pasted or uploaded JSON and displays the cited originals beside the decision.
 

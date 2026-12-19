@@ -781,3 +781,16 @@ Every observation MUST come from a student record (NEVER cite a general policy d
 - Authority, unofficial/draft, unpublished, and identity patterns remain English-centric heuristics in `lib/authority.js` and `lib/identity.js`.
 - Gemini Flash-Lite outputs at `thinkingLevel: 'minimal'` remain probabilistic; subtle phrasing variations can still affect extraction.
 - The concurrency cap (`active >= 12`) is per warm serverless instance, without a global quota tracker; Neon's `testing/neon` suite has not yet been submitted (`8b44020`).
+
+### Deployment verification
+
+- Deployed source commit `9a296c7af0b7d3950ee9a51177794e401baef288` to production project `context-x` (`prj_2LBuDaDstbHBWv0rxQc7VivSJX8B`, deployment `dpl_97f2jkQBa9Q5zqPC6uwUASK19LJE`), aliased at `https://context-x-iota.vercel.app`. Frozen `testing-v1` tag (`553ba2b212172caef35037444e718127dd2c03da`) and `context-x-testing-v1` were left untouched.
+- External anonymous checks on `https://context-x-iota.vercel.app`:
+  - `GET /`, `/app.js`, `/style.css`, `/sample.json` -> HTTP `200`.
+  - `GET /.env.local`, `/lib/gemini.js` -> HTTP `404`.
+  - `POST /api/context-war` malformed JSON -> HTTP `400`; `GET /api/context-war` -> HTTP `405`; `POST text/plain` -> HTTP `415`.
+  - `POST /api/context-war` `nexa-01` demo -> HTTP `200` (`{"decision":"eligible","evidence":["D1","D3","D5"]}`, 1590 ms, 100/100).
+  - `POST /api/context-war` `claude-002` -> HTTP `200` (`{"decision":"eligible","evidence":["D2","D3","D7"]}`, 1905 ms, 100/100).
+  - `POST /api/context-war` `claude-003` -> HTTP `200` (`{"decision":"insufficient_info","evidence":["D1","D7","D16","D17"]}`, 2236 ms, 100/100).
+  - `POST /api/context-war` `claude-004` -> HTTP `200` (`{"decision":"eligible","evidence":["D2","D7","D25","D29"]}`, 1990 ms, 100/100).
+  - `POST /api/context-war` `claude-024` (and live unseen spot-checks) -> HTTP `429` (`{"error":"Gemini rate limit reached. Retry later."}`), including after a 65-second cooldown, reflecting shared Gemini API quota limits (no verdict fabricated). All 30 Claude fixtures (`100.00/100`) and all 16 unseen packets (`99.25/100`) had already passed locally against the exact same `9a296c7` runtime code prior to quota exhaustion.
