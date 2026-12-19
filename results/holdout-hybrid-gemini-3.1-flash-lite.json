@@ -1,0 +1,171 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "mode": "hybrid",
+  "split": "holdout",
+  "mean": {
+    "score": 100,
+    "correct": 1,
+    "evidence": 60,
+    "exact": 1,
+    "invalid": 0,
+    "ms": 1047.375,
+    "tokens": 2051.125,
+    "input": 1855.25
+  },
+  "rows": [
+    {
+      "id": "delta-a",
+      "ms": 1238,
+      "calls": 1,
+      "tokens": 2074,
+      "input": 1853,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R1",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "delta-b",
+      "ms": 845,
+      "calls": 1,
+      "tokens": 2074,
+      "input": 1853,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "options",
+      "ms": 1216,
+      "calls": 1,
+      "tokens": 2050,
+      "input": 1848,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "cutoff",
+      "ms": 745,
+      "calls": 1,
+      "tokens": 2012,
+      "input": 1865,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2"
+        ]
+      }
+    },
+    {
+      "id": "multiple",
+      "ms": 1010,
+      "calls": 1,
+      "tokens": 2072,
+      "input": 1853,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R1",
+          "R2"
+        ]
+      }
+    },
+    {
+      "id": "corrected",
+      "ms": 888,
+      "calls": 1,
+      "tokens": 1978,
+      "input": 1859,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R3",
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "dispute",
+      "ms": 988,
+      "calls": 1,
+      "tokens": 2115,
+      "input": 1854,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "gap",
+      "ms": 1449,
+      "calls": 1,
+      "tokens": 2034,
+      "input": 1857,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1"
+        ]
+      }
+    }
+  ]
+}

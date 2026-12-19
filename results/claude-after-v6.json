@@ -1,0 +1,639 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "count": 30,
+  "mean": {
+    "score": 100,
+    "correct": 1,
+    "evidence": 60,
+    "exact": 1,
+    "invalid": 0,
+    "ms": 1230.6,
+    "tokens": 2779.5333333333333,
+    "input": 2455.9666666666667,
+    "calls": 1
+  },
+  "rows": [
+    {
+      "id": "claude-001",
+      "ms": 1679,
+      "calls": 1,
+      "tokens": 2919,
+      "input": 2481,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D1",
+          "D7",
+          "D22"
+        ]
+      }
+    },
+    {
+      "id": "claude-002",
+      "ms": 1560,
+      "calls": 1,
+      "tokens": 2810,
+      "input": 2480,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D2",
+          "D3",
+          "D7"
+        ]
+      }
+    },
+    {
+      "id": "claude-003",
+      "ms": 1273,
+      "calls": 1,
+      "tokens": 2904,
+      "input": 2505,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "D1",
+          "D7",
+          "D16",
+          "D17"
+        ]
+      }
+    },
+    {
+      "id": "claude-004",
+      "ms": 1359,
+      "calls": 1,
+      "tokens": 2941,
+      "input": 2502,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D2",
+          "D7",
+          "D25",
+          "D29"
+        ]
+      }
+    },
+    {
+      "id": "claude-005",
+      "ms": 1169,
+      "calls": 1,
+      "tokens": 2784,
+      "input": 2478,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D5",
+          "D27"
+        ]
+      }
+    },
+    {
+      "id": "claude-006",
+      "ms": 1209,
+      "calls": 1,
+      "tokens": 2754,
+      "input": 2403,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D1",
+          "D11"
+        ]
+      }
+    },
+    {
+      "id": "claude-007",
+      "ms": 1074,
+      "calls": 1,
+      "tokens": 2641,
+      "input": 2409,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D22",
+          "D25"
+        ]
+      }
+    },
+    {
+      "id": "claude-008",
+      "ms": 1580,
+      "calls": 1,
+      "tokens": 2920,
+      "input": 2535,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "x7b1a6e",
+          "x04f32a",
+          "x0789ab"
+        ]
+      }
+    },
+    {
+      "id": "claude-009",
+      "ms": 1408,
+      "calls": 1,
+      "tokens": 2817,
+      "input": 2375,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D13",
+          "D25"
+        ]
+      }
+    },
+    {
+      "id": "claude-010",
+      "ms": 1295,
+      "calls": 1,
+      "tokens": 2793,
+      "input": 2452,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D4",
+          "D9",
+          "D26"
+        ]
+      }
+    },
+    {
+      "id": "claude-011",
+      "ms": 960,
+      "calls": 1,
+      "tokens": 2680,
+      "input": 2446,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D19",
+          "D22"
+        ]
+      }
+    },
+    {
+      "id": "claude-012",
+      "ms": 1228,
+      "calls": 1,
+      "tokens": 2757,
+      "input": 2421,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D10",
+          "D12",
+          "D27"
+        ]
+      }
+    },
+    {
+      "id": "claude-013",
+      "ms": 1449,
+      "calls": 1,
+      "tokens": 2936,
+      "input": 2483,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D17",
+          "D19",
+          "D20"
+        ]
+      }
+    },
+    {
+      "id": "claude-014",
+      "ms": 896,
+      "calls": 1,
+      "tokens": 2594,
+      "input": 2463,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D4",
+          "D15"
+        ]
+      }
+    },
+    {
+      "id": "claude-015",
+      "ms": 861,
+      "calls": 1,
+      "tokens": 2573,
+      "input": 2442,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D1",
+          "D28"
+        ]
+      }
+    },
+    {
+      "id": "claude-016",
+      "ms": 940,
+      "calls": 1,
+      "tokens": 2632,
+      "input": 2468,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D10",
+          "D21"
+        ]
+      }
+    },
+    {
+      "id": "claude-017",
+      "ms": 1489,
+      "calls": 1,
+      "tokens": 2865,
+      "input": 2469,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D8",
+          "D9",
+          "D16"
+        ]
+      }
+    },
+    {
+      "id": "claude-018",
+      "ms": 1053,
+      "calls": 1,
+      "tokens": 2670,
+      "input": 2446,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D9",
+          "D15"
+        ]
+      }
+    },
+    {
+      "id": "claude-019",
+      "ms": 862,
+      "calls": 1,
+      "tokens": 2598,
+      "input": 2467,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D22",
+          "D30"
+        ]
+      }
+    },
+    {
+      "id": "claude-020",
+      "ms": 1352,
+      "calls": 1,
+      "tokens": 2896,
+      "input": 2450,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D5",
+          "D6",
+          "D13",
+          "D28",
+          "D30"
+        ]
+      }
+    },
+    {
+      "id": "claude-021",
+      "ms": 1346,
+      "calls": 1,
+      "tokens": 2907,
+      "input": 2459,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D2",
+          "D9",
+          "D16",
+          "D19",
+          "D26"
+        ]
+      }
+    },
+    {
+      "id": "claude-022",
+      "ms": 1348,
+      "calls": 1,
+      "tokens": 2893,
+      "input": 2469,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D9",
+          "D15",
+          "D18",
+          "D28"
+        ]
+      }
+    },
+    {
+      "id": "claude-023",
+      "ms": 1349,
+      "calls": 1,
+      "tokens": 2997,
+      "input": 2529,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D27",
+          "D28"
+        ]
+      }
+    },
+    {
+      "id": "claude-024",
+      "ms": 1247,
+      "calls": 1,
+      "tokens": 2781,
+      "input": 2411,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "D8",
+          "D25"
+        ]
+      }
+    },
+    {
+      "id": "claude-025",
+      "ms": 858,
+      "calls": 1,
+      "tokens": 2582,
+      "input": 2450,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D12",
+          "D13"
+        ]
+      }
+    },
+    {
+      "id": "claude-026",
+      "ms": 909,
+      "calls": 1,
+      "tokens": 2618,
+      "input": 2486,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D22",
+          "D30"
+        ]
+      }
+    },
+    {
+      "id": "claude-027",
+      "ms": 1106,
+      "calls": 1,
+      "tokens": 2651,
+      "input": 2405,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D25",
+          "D29"
+        ]
+      }
+    },
+    {
+      "id": "claude-028",
+      "ms": 1427,
+      "calls": 1,
+      "tokens": 2770,
+      "input": 2421,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "rec-20ed",
+          "rec-4239",
+          "rec-08ae"
+        ]
+      }
+    },
+    {
+      "id": "claude-029",
+      "ms": 1388,
+      "calls": 1,
+      "tokens": 2906,
+      "input": 2450,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K-66",
+          "K-21",
+          "K-77",
+          "K-52",
+          "K-82"
+        ]
+      }
+    },
+    {
+      "id": "claude-030",
+      "ms": 1244,
+      "calls": 1,
+      "tokens": 2797,
+      "input": 2424,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "D25"
+        ]
+      }
+    }
+  ]
+}

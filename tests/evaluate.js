@@ -1,17 +1,18 @@
 import { analyse, defaultModel } from '../lib/gemini.js'
 import { score } from './score.js'
 import { dev, holdout, fresh } from './cases.js'
+import { unseen } from './unseen.js'
 import { writeFileSync } from 'node:fs'
 const [split = 'dev', mode = 'hybrid', model = defaultModel] =
   process.argv.slice(2)
 if (
-  !['dev', 'holdout', 'fresh'].includes(split) ||
+  !['dev', 'holdout', 'fresh', 'unseen'].includes(split) ||
   !['hybrid', 'direct'].includes(mode) ||
   !/^gemini-[\w.-]+$/.test(model)
 )
   throw Error('Invalid options')
 const rows = []
-for (const fixture of { dev, holdout, fresh }[split]) {
+for (const fixture of { dev, holdout, fresh, unseen }[split]) {
   const stats = {},
     start = Date.now()
   let out, error

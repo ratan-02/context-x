@@ -1,0 +1,352 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "tag": "baseline-v5",
+  "count": 16,
+  "mean": {
+    "score": 65.79761904761905,
+    "correct": 0.5,
+    "evidence": 45.79761904761905,
+    "exact": 0.3125,
+    "invalid": 0,
+    "ms": 1361.75,
+    "tokens": 1981.3125,
+    "input": 1623,
+    "calls": 1
+  },
+  "rows": [
+    {
+      "id": "unseen-401",
+      "ms": 1517,
+      "calls": 1,
+      "tokens": 1999,
+      "input": 1648,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 0,
+      "evidence": 51.42857142857143,
+      "score": 91.42857142857143,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Ub5-b-db",
+          "Ub5-d-5j",
+          "Ub5-c-du",
+          "Ub5-a-jb"
+        ]
+      }
+    },
+    {
+      "id": "unseen-402",
+      "ms": 1556,
+      "calls": 1,
+      "tokens": 2036,
+      "input": 1666,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 20,
+      "score": 20,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Ub6-a-33",
+          "Ub6-g-bw"
+        ]
+      }
+    },
+    {
+      "id": "unseen-403",
+      "ms": 1554,
+      "calls": 1,
+      "tokens": 2107,
+      "input": 1660,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 53.333333333333336,
+      "score": 53.333333333333336,
+      "expected": "eligible",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ub7-a-nc",
+          "Ub7-b-eh",
+          "Ub7-d-40",
+          "Ub7-e-p1",
+          "Ub7-c-tt"
+        ]
+      }
+    },
+    {
+      "id": "unseen-404",
+      "ms": 1479,
+      "calls": 1,
+      "tokens": 2067,
+      "input": 1651,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 30,
+      "score": 30,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ub8-d-30",
+          "Ub8-a-7l"
+        ]
+      }
+    },
+    {
+      "id": "unseen-405",
+      "ms": 885,
+      "calls": 1,
+      "tokens": 1893,
+      "input": 1637,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ub9-a-ru",
+          "Ub9-b-fn"
+        ]
+      }
+    },
+    {
+      "id": "unseen-406",
+      "ms": 1009,
+      "calls": 1,
+      "tokens": 1875,
+      "input": 1623,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 0,
+      "evidence": 40,
+      "score": 80,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Uba-b-gs",
+          "Uba-a-bi",
+          "Uba-f-1j"
+        ]
+      }
+    },
+    {
+      "id": "unseen-407",
+      "ms": 2020,
+      "calls": 1,
+      "tokens": 2233,
+      "input": 1640,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 0,
+      "evidence": 24,
+      "score": 64,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ubb-a-vr",
+          "Ubb-f-j7",
+          "Ubb-c-lk"
+        ]
+      }
+    },
+    {
+      "id": "unseen-408",
+      "ms": 1079,
+      "calls": 1,
+      "tokens": 1851,
+      "input": 1588,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 48,
+      "score": 48,
+      "expected": "ineligible",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ubc-b-hy",
+          "Ubc-e-zg",
+          "Ubc-a-g0"
+        ]
+      }
+    },
+    {
+      "id": "unseen-409",
+      "ms": 1869,
+      "calls": 1,
+      "tokens": 2142,
+      "input": 1615,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 40,
+      "score": 40,
+      "expected": "eligible",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ubd-a-5",
+          "Ubd-e-q9",
+          "Ubd-b-j3"
+        ]
+      }
+    },
+    {
+      "id": "unseen-410",
+      "ms": 1391,
+      "calls": 1,
+      "tokens": 2114,
+      "input": 1612,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ube-c-4m",
+          "Ube-a-jx"
+        ]
+      }
+    },
+    {
+      "id": "unseen-411",
+      "ms": 1087,
+      "calls": 1,
+      "tokens": 1833,
+      "input": 1607,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 48,
+      "score": 48,
+      "expected": "eligible",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ubf-a-46",
+          "Ubf-d-i7",
+          "Ubf-j-r2"
+        ]
+      }
+    },
+    {
+      "id": "unseen-412",
+      "ms": 1529,
+      "calls": 1,
+      "tokens": 2050,
+      "input": 1633,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "eligible",
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Ubg-d-h7",
+          "Ubg-b-kd",
+          "Ubg-a-of"
+        ]
+      }
+    },
+    {
+      "id": "unseen-413",
+      "ms": 1325,
+      "calls": 1,
+      "tokens": 2011,
+      "input": 1614,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 30,
+      "score": 30,
+      "expected": "ineligible",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ubh-b-ky",
+          "Ubh-a-87"
+        ]
+      }
+    },
+    {
+      "id": "unseen-414",
+      "ms": 855,
+      "calls": 1,
+      "tokens": 1813,
+      "input": 1577,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 48,
+      "score": 48,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ubi-c-wd",
+          "Ubi-b-m3",
+          "Ubi-a-sc"
+        ]
+      }
+    },
+    {
+      "id": "unseen-415",
+      "ms": 941,
+      "calls": 1,
+      "tokens": 1756,
+      "input": 1580,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "ineligible",
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ubj-c-44",
+          "Ubj-a-cl",
+          "Ubj-b-mo"
+        ]
+      }
+    },
+    {
+      "id": "unseen-416",
+      "ms": 1692,
+      "calls": 1,
+      "tokens": 1921,
+      "input": 1617,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "expected": "insufficient_info",
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Ubk-a-wu",
+          "Ubk-d-oj",
+          "Ubk-c-cc"
+        ]
+      }
+    }
+  ]
+}

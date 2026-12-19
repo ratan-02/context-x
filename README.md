@@ -49,11 +49,11 @@ Decisions are `eligible`, `ineligible`, or `insufficient_info`. Evidence contain
 
 ## Reasoning and evidence
 
-1. The server validates the packet, excludes the case ID from inference and sends one structured Gemini request with trusted system instructions separate from the untrusted question and records. Position references are mapped back to original IDs.
-2. Gemini selects applicable final policies, resolves scoped supersession and extracts mandatory clauses with alternative tests and source-linked observations. An exemption can satisfy a clause. Official corrections outrank official facts, which outrank plain facts. Unchanged fields can still use the original source.
-3. JavaScript compares numeric values and encoded dates, checks categorical predicates and retains disagreements at the highest rank. Missing observations stay unknown. OR needs one success or all failures. AND needs all successes or one failure. A proven failure wins over uncertainty elsewhere.
-4. Each observation has candidate source sets. Union these for joint requirements, branch for alternatives and discard strict supersets after each union. This retains shared records across requirements and minimizes total citation count. Conflicts include both sources. Missing evidence uses the relevant policy plus any facts needed to rule out alternatives. Sets over five cannot shrink through union and are discarded. The smallest remaining proof wins with deterministic positional tie-breaking.
-5. The validator checks shape, decision and IDs. Gemini has a 10-second initial deadline and at most one 20-second retry for timeout, network or 5xx errors. A 429 is returned immediately. The API caps concurrent analyses per warm instance at 12.
+1. The server validates the packet, excludes the case ID from inference and masks longer-name collisions and same-name different-roll collisions in `lib/identity.js` (keeping original records intact for citations). It sends one structured Gemini request (`{n, text}` only in hybrid mode) with trusted system instructions separate from the untrusted question and records. Position references are mapped back to original IDs.
+2. Gemini selects applicable final policies, resolves scoped supersession and extracts mandatory clauses (`clauses[]`, AND across clauses) containing nested boolean expression trees (`all` / `any` / `atom` up to depth 3 inside each clause) with source-linked observations and verbatim `quote` snippets. An exemption or alternative path is represented directly in the tree without LLM-side CNF flattening.
+3. Deterministic provenance checks in `lib/authority.js` verify `quote` overlap, reject unofficial/rumor/chat/blog/self-guess sources and unpublished/under-review numeric claims, validate numeric values (including word numbers, `YYYYMMDD`/`YYYYMMDDHHMM` dates and duration unit conversions), split independently verified multi-source observations so duplicate proofs can be minimized, downgrade unverified `rank: 3` claims lacking correction cues, prevent general policy records from citing themselves as student facts, equalize same-office rank 1 and 2 claims, and enforce field-agnostic `"unchanged"` and explicit supersession rules.
+4. `lib/proof.js` binds strict vs inclusive date/time operators, checks categorical predicates, retains equal-authority disagreements at the highest rank (`state = 0`), and evaluates nested `all`/`any`/`atom` trees using three-valued Kleene logic (`1`, `-1`, `0`) with inclusion-minimal proof set pruning (`<= 5` records, deterministic positional tie-breaking).
+5. The validator checks shape, decision and IDs. `maxOutputTokens` is `8192`. Gemini has a 20-second initial deadline and at most one 25-second retry for timeout, network or 5xx errors; if a non-empty `hybrid` response fails JSON parsing or `prove()` with 502, it falls back once to `direct` mode and validates `valid()`. A 429 or 422 is returned immediately without fabricating verdicts. The API caps concurrent analyses per warm instance at 12.
 
 ## Live stress tests
 
@@ -83,13 +83,16 @@ The final validator also checks student corrections accidentally classified as p
 
 ```sh
 npm test
+python -B tests/test_external.py
 node tests/audit.js
 npm run evaluate -- dev direct gemini-3.1-flash-lite
 npm run evaluate -- dev hybrid gemini-3.1-flash-lite
+npm run evaluate -- holdout hybrid gemini-3.1-flash-lite
 npm run evaluate -- fresh hybrid gemini-3.1-flash-lite
+npm run evaluate -- unseen hybrid gemini-3.1-flash-lite
 ```
 
-48 offline tests passed. The audit needs Git and .env.local. Live runs consume quota and write per-case measurements in [results](results). Each original evaluation below has eight cases. Development includes the short official demo. Other cases use synthetic 30-record packets with shuffled positions. The initial holdout became a regression suite after prompt revision. Run `npm run evaluate -- holdout hybrid` for that suite with the current prompt. Earlier prompts are recorded in PROMPTS.md.
+58 offline Node tests and 4 Python evaluator tests pass. The audit needs Git and .env.local. Live runs consume quota and write per-case measurements in [results](results). Each original evaluation (`dev`, `holdout`, `fresh`) has eight cases; [unseen](tests/unseen.js) adds 16 difficult 30-record packets designed to test nested logic, compound exceptions, same-name different-roll collisions, time-aware cutoffs, unpublished numeric fields, duration conversions and competing policies. Earlier prompts are recorded in PROMPTS.md.
 
 | Run | Mean /100 | Correct | Evidence /60 | Exact sets | Invalid | Mean ms | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -99,7 +102,14 @@ npm run evaluate -- fresh hybrid gemini-3.1-flash-lite
 | Hybrid v2 3.1 dev |100|8/8|60|8/8|0|1218|1268|
 | Hybrid v2 3.1 initial holdout |92.5|7/8|57.5|7/8|0|1261|1316|
 | Hybrid v3 3.1 dev |100|8/8|60|8/8|0|1503|1330|
-| **Hybrid v3 3.1 fresh holdout** |**100**|**8/8**|**60**|**8/8**|**0**|**1049**|**1370**|
+| Hybrid v3 3.1 fresh holdout |100|8/8|60|8/8|0|1049|1370|
+| Claude 30-case audit (v5 baseline, live) |94.48|27/30|58.48|26/30|0|3856|—|
+| **Claude 30-case audit (v6, local)** |**100.00**|**30/30**|**60.00**|**30/30**|**0**|**1230.6**|**2780**|
+| Unseen 16-case suite (v5 baseline, local) |65.80|8/16|45.80|5/16|0|1361.8|1981|
+| **Unseen 16-case suite (v6, local)** |**99.25**|**16/16**|**59.25**|**15/16**|**0**|**1845.1**|**2363**|
+| **Hybrid v6 3.1 dev** |**100.00**|**8/8**|**60.00**|**8/8**|**0**|**1407.6**|**2050**|
+| **Hybrid v6 3.1 holdout** |**100.00**|**8/8**|**60.00**|**8/8**|**0**|**1047.4**|**2051**|
+| **Hybrid v6 3.1 fresh** |**100.00**|**8/8**|**60.00**|**8/8**|**0**|**1155.0**|**2059**|
 
 Scoring uses 40 for the right decision plus the maximum of 120 × matching IDs / (returned count + reference count) across accepted sets. Invalid responses including service failures get zero. Latency covers the local engine and Gemini request, excluding pacing. No official qualifying or hidden scores are available. The fresh run averaged 1,187 input tokens and 183.125 remaining tokens. At [Google standard text rates](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite) of $0.25 and $1.50 per million, that is about $0.00057 per case before free allowances. Actual billing and account quota ceilings were unavailable. A 429 and a 503 occurred in development.
 
@@ -107,7 +117,7 @@ Scoring uses 40 for the right decision plus the maximum of 120 × matching IDs /
 
 Synthetic samples are small. Model outputs and service availability vary. Extraction can miss relevant records, misread corrections or follow misleading text. The verifier establishes minimality relative to extracted candidates. Categories reduced to matching/nonmatching may mask distinctions. Equivalent policies, ambiguous scope, missing-policy packets and novel exception structures remain difficult. Search stops over 3,000 candidate sets per pruning step. Abuse controls are per instance, without a global budget. Use for the fictional competition only.
 
-Built with Codex following ChatGPT planning. Pre-existing components are Google's hosted Gemini Flash-Lite models, Node.js standard APIs, Vercel hosting/CLI and Git tooling. Prettier was used for formatting. Vanilla HTML, CSS and JavaScript, no runtime npm dependencies, pretrained local models or starter templates. The demo and scoring rules come from [Klymb Context War](https://www.klymb.ai/learn/hackathon).
+Built originally with Codex following ChatGPT planning, and extended with Antigravity following independent teammate testing and code auditing (`testing/claude`). Pre-existing components are Google's hosted Gemini Flash-Lite models, Node.js standard APIs, Vercel hosting/CLI and Git tooling. Prettier was used for formatting. Vanilla HTML, CSS and JavaScript, no runtime npm dependencies, pretrained local models or starter templates. The demo and scoring rules come from [Klymb Context War](https://www.klymb.ai/learn/hackathon).
 
 ## Independent team testing
 
