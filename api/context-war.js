@@ -1,5 +1,7 @@
 import { normalize, Failure } from '../lib/proof.js'
 import { analyse } from '../lib/gemini.js'
+import { makeCooldown } from '../lib/quota.js'
+const cooldown = makeCooldown()
 const limit = 96000
 let active = 0
 export default async function handler(req, res) {
@@ -38,11 +40,18 @@ export default async function handler(req, res) {
     if (active >= 12) throw new Failure(429, 'Server busy. Retry later.')
     active++
     try {
-      reply(200, await analyse(packet))
+      const stats = {}
+      try {
+        reply(200, await analyse(packet, { stats, cooldown }))
+      } finally {
+        if (stats.quotaScope)
+          console.warn('Gemini quota scope', stats.quotaScope)
+      }
     } finally {
       active--
     }
   } catch (err) {
+    if (err.retryAfter) res.setHeader('Retry-After', String(err.retryAfter))
     if (err instanceof Failure) return reply(err.status, { error: err.message })
     if (err instanceof SyntaxError || err.statusCode === 400)
       return reply(400, { error: 'Malformed JSON.' })

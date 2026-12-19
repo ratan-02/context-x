@@ -10,10 +10,13 @@ const secrets = Object.values(
   parseEnv(readFileSync('.env.local', 'utf8')),
 ).filter((s) => s.length >= 16)
 const check = (text) => {
+  // Exact offline dummy in the independent Claude audit. Still scan raw
+  // text against local secret values and all other patterns.
+  const candidates = text.replace(/GEMINI_API_KEY\s*=\s*(['"])dummy-not-a-real-key\1/g, 'offline placeholder')
   if (
     secrets.some((s) => text.includes(s)) ||
     /(?:AIza|AQ\.|ghp_|github_pat_|vcp_)[\w-]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|GEMINI_API_KEY\s*=\s*["']?[\w.-]{20,}/.test(
-      text,
+      candidates,
     )
   )
     throw Error('Potential secret detected')

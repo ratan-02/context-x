@@ -794,3 +794,11 @@ Every observation MUST come from a student record (NEVER cite a general policy d
   - `POST /api/context-war` `claude-003` -> HTTP `200` (`{"decision":"insufficient_info","evidence":["D1","D7","D16","D17"]}`, 2236 ms, 100/100).
   - `POST /api/context-war` `claude-004` -> HTTP `200` (`{"decision":"eligible","evidence":["D2","D7","D25","D29"]}`, 1990 ms, 100/100).
   - `POST /api/context-war` `claude-024` (and live unseen spot-checks) -> HTTP `429` (`{"error":"Gemini rate limit reached. Retry later."}`), including after a 65-second cooldown, reflecting shared Gemini API quota limits (no verdict fabricated). All 30 Claude fixtures (`100.00/100`) and all 16 unseen packets (`99.25/100`) had already passed locally against the exact same `9a296c7` runtime code prior to quota exhaustion.
+
+## Codex follow-up after v6
+
+User handoff after reporting a production 429: “ye gemini ne kraa hai last action, an aage aap sambhalo”
+
+Confirmed fc1dcb2 clean and synced, 58 Node tests and four Python checks passing. Three anonymous demo calls returned 429 on the deployed API, while the same local Gemini 3.1 Flash-Lite demo succeeded. This did not identify a reset time. Model discovery confirmed Gemini 3.5 Flash-Lite. Local live calls with the unchanged v6 prompt scored 100 on each of nexa-01, audit-104, audit-235 and audit-109 with one call each. These are regression checks only.
+
+Kept the reasoning prompt unchanged. Added a bounded backup call only for provider-reported model-specific rate limits and a per-instance cooldown. Shared or unclassified limits still return 429. No synthetic verdict. Four new offline cases cover fallback, cooldown, shared limits and Retry-After. 62 Node tests passed before deployment.
