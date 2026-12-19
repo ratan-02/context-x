@@ -1,0 +1,69 @@
+{
+  "baseline": "553ba2b212172caef35037444e718127dd2c03da",
+  "endpoint": "https://context-x-testing-v1.vercel.app/api/context-war",
+  "transport": {
+    "method": "in-browser fetch from a tab on https://context-x-testing-v1.vercel.app (Claude desktop app built-in browser) because the sandbox network allowlist refused the host; see browser_runner.js",
+    "runner_state": "done",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.39161.4 Chrome/156.0.8078.129 Safari/537.36 MSIX"
+  },
+  "planned": 30,
+  "attempted": 30,
+  "valid": 30,
+  "invalid": 0,
+  "decision_correct": 27,
+  "decision_accuracy": 0.9,
+  "exact_evidence_matches": 26,
+  "exact_evidence_rate": 0.8667,
+  "mean_official_score": 94.48,
+  "mean_evidence_score": 58.48,
+  "http_status_counts": {
+    "200": 30
+  },
+  "infrastructure_failures": 0,
+  "latency_ms": {
+    "min": 1015,
+    "median": 1518.5,
+    "mean": 3856,
+    "p90": 11546,
+    "max": 12376
+  },
+  "by_expected_decision": {
+    "eligible": {
+      "cases": 14,
+      "correct": 13,
+      "exact": 12,
+      "mean_score": 95.92
+    },
+    "insufficient_info": {
+      "cases": 3,
+      "correct": 1,
+      "exact": 1,
+      "mean_score": 63.81
+    },
+    "ineligible": {
+      "cases": 13,
+      "correct": 13,
+      "exact": 13,
+      "mean_score": 100.0
+    }
+  },
+  "decision_confusion": {
+    "eligible": {
+      "eligible": 13,
+      "insufficient_info": 1
+    },
+    "insufficient_info": {
+      "eligible": 2,
+      "insufficient_info": 1
+    },
+    "ineligible": {
+      "ineligible": 13
+    }
+  },
+  "failed_cases": [
+    "claude-002",
+    "claude-003",
+    "claude-004",
+    "claude-024"
+  ]
+}

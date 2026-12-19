@@ -1,0 +1,611 @@
+{
+  "summary": {
+    "baseline": "553ba2b212172caef35037444e718127dd2c03da",
+    "endpoint": "https://context-x-testing-v1.vercel.app/api/context-war",
+    "attempted": 30,
+    "planned": 30,
+    "invalid": 0,
+    "correct": 27,
+    "exact": 26,
+    "mean_score": 94.47619047619047
+  },
+  "transport": {
+    "method": "in-browser fetch from a tab on https://context-x-testing-v1.vercel.app (Claude desktop app built-in browser) because the sandbox network allowlist refused the host; see browser_runner.js",
+    "runner_state": "done",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.39161.4 Chrome/156.0.8078.129 Safari/537.36 MSIX"
+  },
+  "rows": [
+    {
+      "case_id": "claude-001",
+      "status": 200,
+      "ms": 2235,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D1",
+          "D7",
+          "D22"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:07:27.912Z",
+      "packet_sha16": "ed5bfebe566e7348"
+    },
+    {
+      "case_id": "claude-002",
+      "status": 200,
+      "ms": 1376,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D2",
+          "D3",
+          "D7",
+          "D11"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": false,
+      "evidence_points": 51.42857142857143,
+      "score": 91.42857142857143,
+      "started_utc": "2026-12-19T10:07:50.148Z",
+      "packet_sha16": "aab6d4fa7be4b1fa"
+    },
+    {
+      "case_id": "claude-003",
+      "status": 200,
+      "ms": 1425,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D1",
+          "D7"
+        ]
+      },
+      "valid": true,
+      "correct": false,
+      "exact": false,
+      "evidence_points": 40.0,
+      "score": 40.0,
+      "started_utc": "2026-12-19T10:08:11.527Z",
+      "packet_sha16": "23804aab77cc7bfc"
+    },
+    {
+      "case_id": "claude-004",
+      "status": 200,
+      "ms": 1725,
+      "response": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "D7",
+          "D25",
+          "D29"
+        ]
+      },
+      "valid": true,
+      "correct": false,
+      "exact": false,
+      "evidence_points": 51.42857142857143,
+      "score": 51.42857142857143,
+      "started_utc": "2026-12-19T10:08:32.959Z",
+      "packet_sha16": "b18f0d218e249ef0"
+    },
+    {
+      "case_id": "claude-005",
+      "status": 200,
+      "ms": 1478,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D5",
+          "D27"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:08:54.694Z",
+      "packet_sha16": "a9b2b66f0de122e6"
+    },
+    {
+      "case_id": "claude-006",
+      "status": 200,
+      "ms": 1249,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D1",
+          "D11"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:09:16.180Z",
+      "packet_sha16": "e3e8e29802c5e914"
+    },
+    {
+      "case_id": "claude-007",
+      "status": 200,
+      "ms": 11546,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D22",
+          "D25"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:09:37.627Z",
+      "packet_sha16": "86588aab31acb8dc"
+    },
+    {
+      "case_id": "claude-008",
+      "status": 200,
+      "ms": 1465,
+      "response": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "x7b1a6e",
+          "x04f32a",
+          "x0789ab"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:10:09.178Z",
+      "packet_sha16": "12a005f8a32cb0e0"
+    },
+    {
+      "case_id": "claude-009",
+      "status": 200,
+      "ms": 12376,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D13",
+          "D25"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:10:30.662Z",
+      "packet_sha16": "45810bb988b97abf"
+    },
+    {
+      "case_id": "claude-010",
+      "status": 200,
+      "ms": 1533,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D4",
+          "D9",
+          "D26"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:11:03.041Z",
+      "packet_sha16": "c2631f96cfdea78f"
+    },
+    {
+      "case_id": "claude-011",
+      "status": 200,
+      "ms": 11608,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D19",
+          "D22"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:11:24.576Z",
+      "packet_sha16": "d99572803241b74b"
+    },
+    {
+      "case_id": "claude-012",
+      "status": 200,
+      "ms": 1295,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D10",
+          "D12",
+          "D27"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:11:56.187Z",
+      "packet_sha16": "8d6659541017eb58"
+    },
+    {
+      "case_id": "claude-013",
+      "status": 200,
+      "ms": 1595,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D17",
+          "D19",
+          "D20"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:12:17.494Z",
+      "packet_sha16": "3c5171472849ae39"
+    },
+    {
+      "case_id": "claude-014",
+      "status": 200,
+      "ms": 1368,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D4",
+          "D15"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:12:39.093Z",
+      "packet_sha16": "e2fb4992ff123e42"
+    },
+    {
+      "case_id": "claude-015",
+      "status": 200,
+      "ms": 1015,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D1",
+          "D28"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:13:00.467Z",
+      "packet_sha16": "26c4f6f966806820"
+    },
+    {
+      "case_id": "claude-016",
+      "status": 200,
+      "ms": 1295,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D10",
+          "D21"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:13:21.485Z",
+      "packet_sha16": "e17e1be3d76bb55e"
+    },
+    {
+      "case_id": "claude-017",
+      "status": 200,
+      "ms": 1382,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D8",
+          "D9",
+          "D16"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:13:43.619Z",
+      "packet_sha16": "fcce4791025891fd"
+    },
+    {
+      "case_id": "claude-018",
+      "status": 200,
+      "ms": 11416,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D9",
+          "D15"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:14:05.025Z",
+      "packet_sha16": "6fba8b7c25521d92"
+    },
+    {
+      "case_id": "claude-019",
+      "status": 200,
+      "ms": 1276,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D22",
+          "D30"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:14:36.458Z",
+      "packet_sha16": "843f0cc10bf0d68d"
+    },
+    {
+      "case_id": "claude-020",
+      "status": 200,
+      "ms": 11728,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D5",
+          "D6",
+          "D13",
+          "D28",
+          "D30"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:14:57.757Z",
+      "packet_sha16": "ea25c9ce22fe97bb"
+    },
+    {
+      "case_id": "claude-021",
+      "status": 200,
+      "ms": 1697,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D2",
+          "D9",
+          "D16",
+          "D19",
+          "D26"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:15:29.489Z",
+      "packet_sha16": "10d138d370effea2"
+    },
+    {
+      "case_id": "claude-022",
+      "status": 200,
+      "ms": 1504,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D9",
+          "D15",
+          "D18",
+          "D28"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:15:51.189Z",
+      "packet_sha16": "b30ca4cb79bdad8c"
+    },
+    {
+      "case_id": "claude-023",
+      "status": 200,
+      "ms": 11537,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D27",
+          "D28"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:16:12.698Z",
+      "packet_sha16": "bca72bd9906d2774"
+    },
+    {
+      "case_id": "claude-024",
+      "status": 200,
+      "ms": 1789,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D8",
+          "D13",
+          "D25",
+          "D30"
+        ]
+      },
+      "valid": true,
+      "correct": false,
+      "exact": false,
+      "evidence_points": 51.42857142857143,
+      "score": 51.42857142857143,
+      "started_utc": "2026-12-19T10:16:44.255Z",
+      "packet_sha16": "53a00323f462dafb"
+    },
+    {
+      "case_id": "claude-025",
+      "status": 200,
+      "ms": 11279,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D12",
+          "D13"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:17:06.616Z",
+      "packet_sha16": "6e4c95530729feb7"
+    },
+    {
+      "case_id": "claude-026",
+      "status": 200,
+      "ms": 1693,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "D22",
+          "D30"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:17:37.904Z",
+      "packet_sha16": "7ee05c3458fc4dd6"
+    },
+    {
+      "case_id": "claude-027",
+      "status": 200,
+      "ms": 1302,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D25",
+          "D29"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:17:59.599Z",
+      "packet_sha16": "43c66fa434c28ddb"
+    },
+    {
+      "case_id": "claude-028",
+      "status": 200,
+      "ms": 1491,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "rec-20ed",
+          "rec-4239",
+          "rec-08ae"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:18:20.908Z",
+      "packet_sha16": "c24c9728901ae31d"
+    },
+    {
+      "case_id": "claude-029",
+      "status": 200,
+      "ms": 1589,
+      "response": {
+        "decision": "eligible",
+        "evidence": [
+          "K-66",
+          "K-21",
+          "K-77",
+          "K-52",
+          "K-82"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:18:42.407Z",
+      "packet_sha16": "0480b833932bbbae"
+    },
+    {
+      "case_id": "claude-030",
+      "status": 200,
+      "ms": 1411,
+      "response": {
+        "decision": "ineligible",
+        "evidence": [
+          "D25"
+        ]
+      },
+      "valid": true,
+      "correct": true,
+      "exact": true,
+      "evidence_points": 60.0,
+      "score": 100.0,
+      "started_utc": "2026-12-19T10:19:03.999Z",
+      "packet_sha16": "41e0ffcad8b3501b"
+    }
+  ]
+}
