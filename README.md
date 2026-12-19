@@ -2,6 +2,10 @@
 
 [Public repository](https://github.com/ratan-02/context-x) · [AI usage log](PROMPTS.md) · [Demo packet](public/sample.json)
 
+[Live application](https://context-x-iota.vercel.app) · [POST endpoint](https://context-x-iota.vercel.app/api/context-war)
+
+Vercel production runs source commit [f812d0f321b7043e1d8d694b73f7b5ed5f67677f](https://github.com/ratan-02/context-x/commit/f812d0f321b7043e1d8d694b73f7b5ed5f67677f). The subsequent documentation-only commit records the live URL, source hash and verification results. Anonymous production checks returned HTTP 200 for the homepage and all three decision classes. The demo returned eligible with D1, D3 and D5.
+
 **Context War** asks which five records, or fewer, prove whether a student qualifies for a placement drive. This app reads the entire fictional packet of 30 records. The interface accepts pasted or uploaded JSON and displays the cited originals beside the decision.
 
 ## Run locally
@@ -80,3 +84,4 @@ Scoring uses 40 for the right decision plus the maximum of 120 × matching IDs /
 Synthetic samples are small. Model outputs and service availability vary. Extraction can miss relevant records, misread corrections or follow misleading text. The verifier establishes minimality relative to extracted candidates. Categories reduced to matching/nonmatching may mask distinctions. Equivalent policies, ambiguous scope, missing-policy packets and novel exception structures remain difficult. Search stops over 3,000 candidate sets per pruning step. Abuse controls are per instance, without a global budget. Use for the fictional competition only.
 
 Built with Codex following ChatGPT planning. Pre-existing components are Google's hosted Gemini Flash-Lite models, Node.js standard APIs, Vercel hosting/CLI and Git tooling. Prettier was used for formatting. Vanilla HTML, CSS and JavaScript, no runtime npm dependencies, pretrained local models or starter templates. The demo and scoring rules come from [Klymb Context War](https://www.klymb.ai/learn/hackathon).
+
