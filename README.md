@@ -4,7 +4,7 @@
 
 [Live application](https://context-x-iota.vercel.app) · [POST endpoint](https://context-x-iota.vercel.app/api/context-war)
 
-Vercel production runs source commit [f812d0f321b7043e1d8d694b73f7b5ed5f67677f](https://github.com/ratan-02/context-x/commit/f812d0f321b7043e1d8d694b73f7b5ed5f67677f). The subsequent documentation-only commit records the live URL, source hash and verification results. Anonymous production checks returned HTTP 200 for the homepage and all three decision classes. The demo returned eligible with D1, D3 and D5.
+Vercel production runs source commit [8e77e373af9bb7221a022042530587679c81a8d7](https://github.com/ratan-02/context-x/commit/8e77e373af9bb7221a022042530587679c81a8d7). The subsequent documentation-only commit records the live URL, source hash and verification results. Anonymous production checks returned HTTP 200 for the homepage and all three decision classes. The demo returned eligible with D1, D3 and D5.
 
 **Context War** asks which five records, or fewer, prove whether a student qualifies for a placement drive. This app reads the entire fictional packet of 30 records. The interface accepts pasted or uploaded JSON and displays the cited originals beside the decision.
 
@@ -53,9 +53,33 @@ Decisions are `eligible`, `ineligible`, or `insufficient_info`. Evidence contain
 2. Gemini selects applicable final policies, resolves scoped supersession and extracts mandatory clauses with alternative tests and source-linked observations. An exemption can satisfy a clause. Official corrections outrank official facts, which outrank plain facts. Unchanged fields can still use the original source.
 3. JavaScript compares numeric values and encoded dates, checks categorical predicates and retains disagreements at the highest rank. Missing observations stay unknown. OR needs one success or all failures. AND needs all successes or one failure. A proven failure wins over uncertainty elsewhere.
 4. Each observation has candidate source sets. Union these for joint requirements, branch for alternatives and discard strict supersets after each union. This retains shared records across requirements and minimizes total citation count. Conflicts include both sources. Missing evidence uses the relevant policy plus any facts needed to rule out alternatives. Sets over five cannot shrink through union and are discarded. The smallest remaining proof wins with deterministic positional tie-breaking.
-5. The validator checks shape, decision and IDs. Each inference has a 20-second timeout and at most one transient network or 5xx retry. The API caps concurrent analyses per warm instance at 12.
+5. The validator checks shape, decision and IDs. Gemini has a 10-second initial deadline and at most one 20-second retry for timeout, network or 5xx errors. A 429 is returned immediately. The API caps concurrent analyses per warm instance at 12.
 
-## Tests and live evaluation
+## Live stress tests
+
+Run `node tests/live.js challenge repeat`, `node tests/live.js blind repeat` and `node tests/live.js reserve repeat` from the project root. These call the production endpoint with fictional data and consume Gemini quota. Each fixture has 30 shuffled records and preassigned acceptable evidence sets. Results include HTTP status and end-to-end latency. Failed calls count as zero. See [packets](tests/challenge.js) and [measured results](results).
+
+V4 introduced a name disambiguation pass for longer names in common English record formats. It works on a copy, retaining the original records for citations. The verifier checks explicit numeric supersession, unchanged fields, competing final thresholds, and standalone policy amendments against the extracted source texts. These checks depend on correct field extraction. They do not cover every possible phrasing or student alias.
+
+V5 also asks for explicit negative evidence for each alternative. The 12 original difficult cases and 10 blind cases became regression tests once used to improve the engine. Five reserve packets were kept separate until V5.
+
+The final validator also checks student corrections accidentally classified as policies, explicit calendar cutoffs and equal authority from the same office. The first attempts used three successive builds. The final run repeats known packets, so its score is a regression result. These are synthetic tests using the competition formula.
+
+| Production run | Packets | Decisions | Exact sets | Mean score | Invalid | Mean ms |
+|---|---:|---:|---:|---:|---:|---:|
+| [challenge v3](results/live-challenge-v3.json) | 12 | 6 | 1 | 57.52 | 1 | 2896 |
+| [challenge v4](results/live-challenge-v4.json) | 12 | 11 | 11 | 91.67 | 1 | 3183 |
+| [challenge v5](results/live-challenge-v5.json) | 12 | 12 | 12 | 100.00 | 0 | 2374 |
+| [challenge final](results/live-challenge-final.json) | 12 | 12 | 12 | 100.00 | 0 | 2001 |
+| [blind v4](results/live-blind-v4.json) | 10 | 10 | 9 | 99.14 | 0 | 1704 |
+| [blind v5](results/live-blind-v5.json) | 10 | 10 | 9 | 97.00 | 0 | 1513 |
+| [blind final](results/live-blind-final.json) | 10 | 10 | 10 | 100.00 | 0 | 2094 |
+| [reserve v5](results/live-reserve-v5.json) | 5 | 5 | 4 | 97.60 | 0 | 1759 |
+| [reserve final](results/live-reserve-final.json) | 5 | 5 | 5 | 100.00 | 0 | 2039 |
+| First attempts across successive builds | 27 | 21 | 14 | 80.36 | 1 | 2244 |
+| Final deployment regression | 27 | 27 | 27 | 100.00 | 0 | 2043 |
+
+## Original evaluation and offline tests
 
 ```sh
 npm test
@@ -65,7 +89,7 @@ npm run evaluate -- dev hybrid gemini-3.1-flash-lite
 npm run evaluate -- fresh hybrid gemini-3.1-flash-lite
 ```
 
-35 offline tests passed. The audit needs Git and .env.local. Live runs consume quota and write per-case measurements in [results](results). Each run has eight cases. Development includes the short official demo. Other cases use synthetic 30-record packets with shuffled positions. The initial holdout became a regression suite after prompt revision. Run `npm run evaluate -- holdout hybrid` for that suite with the current prompt. Earlier prompts are recorded in PROMPTS.md.
+48 offline tests passed. The audit needs Git and .env.local. Live runs consume quota and write per-case measurements in [results](results). Each original evaluation below has eight cases. Development includes the short official demo. Other cases use synthetic 30-record packets with shuffled positions. The initial holdout became a regression suite after prompt revision. Run `npm run evaluate -- holdout hybrid` for that suite with the current prompt. Earlier prompts are recorded in PROMPTS.md.
 
 | Run | Mean /100 | Correct | Evidence /60 | Exact sets | Invalid | Mean ms | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -84,4 +108,3 @@ Scoring uses 40 for the right decision plus the maximum of 120 × matching IDs /
 Synthetic samples are small. Model outputs and service availability vary. Extraction can miss relevant records, misread corrections or follow misleading text. The verifier establishes minimality relative to extracted candidates. Categories reduced to matching/nonmatching may mask distinctions. Equivalent policies, ambiguous scope, missing-policy packets and novel exception structures remain difficult. Search stops over 3,000 candidate sets per pruning step. Abuse controls are per instance, without a global budget. Use for the fictional competition only.
 
 Built with Codex following ChatGPT planning. Pre-existing components are Google's hosted Gemini Flash-Lite models, Node.js standard APIs, Vercel hosting/CLI and Git tooling. Prettier was used for formatting. Vanilla HTML, CSS and JavaScript, no runtime npm dependencies, pretrained local models or starter templates. The demo and scoring rules come from [Klymb Context War](https://www.klymb.ai/learn/hackathon).
-

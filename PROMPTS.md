@@ -622,3 +622,22 @@ Each atom: field, op, numeric target, observations. Use actual numbers (dates YY
 
 V5 source dfa41f5 scored 100/100 on the 12 repeated difficult packets (12/12 exact, mean 2374 ms). The five previously unseen reserve packets scored 97.6/100 with 5/5 decisions and 4/5 exact sets (1759 ms). In audit-344, two student credit corrections were emitted as policy references as well as observations. The superseded observation was discarded but its policy citation remained. Added a deterministic check that removes redundant student correction references from policy only when an independent policy remains and there are no rule or exception cues. Two new offline tests check the redundant correction and preservation of a real exemption. The V5 prompt is unchanged.
 V5 blind regression scored 97/100 with 10/10 decisions. The disputed portfolio in audit-238 was cited correctly. In audit-237 the model interpreted before as inclusive and ranked two Office records differently. Added a calendar comparator check for unambiguous dates in policy text and equalized rank 1 and 2 claims from the same named office within a test. The final changes affect proof validation only. 48 offline tests passed.
+
+### Production measurements
+
+Source 8e77e373af9bb7221a022042530587679c81a8d7 uses the V5 prompt with the additional validation checks. No further prompt changes. The first run for each suite was unseen. Final runs are regressions. Production HTTP timings include network time and any server retry. API responses contain no token usage. Equality and name heuristics depend on phrasing, and Gemini service failures remain possible.
+
+| Production run | Packets | Decisions | Exact sets | Mean score | Invalid | Mean ms |
+|---|---:|---:|---:|---:|---:|---:|
+| [challenge v3](results/live-challenge-v3.json) | 12 | 6 | 1 | 57.52 | 1 | 2896 |
+| [challenge v4](results/live-challenge-v4.json) | 12 | 11 | 11 | 91.67 | 1 | 3183 |
+| [challenge v5](results/live-challenge-v5.json) | 12 | 12 | 12 | 100.00 | 0 | 2374 |
+| [challenge final](results/live-challenge-final.json) | 12 | 12 | 12 | 100.00 | 0 | 2001 |
+| [blind v4](results/live-blind-v4.json) | 10 | 10 | 9 | 99.14 | 0 | 1704 |
+| [blind v5](results/live-blind-v5.json) | 10 | 10 | 9 | 97.00 | 0 | 1513 |
+| [blind final](results/live-blind-final.json) | 10 | 10 | 10 | 100.00 | 0 | 2094 |
+| [reserve v5](results/live-reserve-v5.json) | 5 | 5 | 4 | 97.60 | 0 | 1759 |
+| [reserve final](results/live-reserve-final.json) | 5 | 5 | 5 | 100.00 | 0 | 2039 |
+| First attempts across successive builds | 27 | 21 | 14 | 80.36 | 1 | 2244 |
+| Final deployment regression | 27 | 27 | 27 | 100.00 | 0 | 2043 |
+The final production homepage returned HTTP 200 and the official demo returned eligible with D1, D3 and D5. All 27 repeated live cases returned HTTP 200 and exact proofs. The original unseen attempts include the failed requests above.
