@@ -1,0 +1,226 @@
+{
+  "suite": "challenge",
+  "tag": "v5",
+  "endpoint": "https://context-x-iota.vercel.app/api/context-war",
+  "mean": {
+    "score": 100,
+    "correct": 1,
+    "exact": 1,
+    "evidence": 60,
+    "invalid": 0,
+    "ms": 2373.6666666666665
+  },
+  "rows": [
+    {
+      "id": "audit-101",
+      "status": 200,
+      "ms": 1377,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K2whuz",
+          "Kq5sul6",
+          "Kkw58vm"
+        ]
+      }
+    },
+    {
+      "id": "audit-102",
+      "status": 200,
+      "ms": 1446,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Kc03w9t",
+          "K2xj3u",
+          "Knwv4es"
+        ]
+      }
+    },
+    {
+      "id": "audit-103",
+      "status": 200,
+      "ms": 1572,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ktotns6",
+          "K2ykcp"
+        ]
+      }
+    },
+    {
+      "id": "audit-104",
+      "status": 200,
+      "ms": 11709,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K2zllk",
+          "Kj7a0mm",
+          "Kpu8qp0"
+        ]
+      }
+    },
+    {
+      "id": "audit-105",
+      "status": 200,
+      "ms": 1507,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K51l2b9",
+          "K30muf",
+          "Kwz0r0a",
+          "Klzntlu"
+        ]
+      }
+    },
+    {
+      "id": "audit-106",
+      "status": 200,
+      "ms": 1883,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Ki52wio",
+          "K31o3a",
+          "Kh6ljx"
+        ]
+      }
+    },
+    {
+      "id": "audit-107",
+      "status": 200,
+      "ms": 1675,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K3hwh33",
+          "K32pc5"
+        ]
+      }
+    },
+    {
+      "id": "audit-108",
+      "status": 200,
+      "ms": 1967,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "K33ql0",
+          "Kafx2cc"
+        ]
+      }
+    },
+    {
+      "id": "audit-109",
+      "status": 200,
+      "ms": 1563,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K34rtv",
+          "K9jc85f",
+          "Kjfxb0v"
+        ]
+      }
+    },
+    {
+      "id": "audit-110",
+      "status": 200,
+      "ms": 1462,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K35t2q",
+          "Kck23ol"
+        ]
+      }
+    },
+    {
+      "id": "audit-111",
+      "status": 200,
+      "ms": 1148,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Kfkrz7r",
+          "Kqn3fdo"
+        ]
+      }
+    },
+    {
+      "id": "audit-112",
+      "status": 200,
+      "ms": 1175,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Kuk5ez7",
+          "K37vkg"
+        ]
+      }
+    }
+  ]
+}

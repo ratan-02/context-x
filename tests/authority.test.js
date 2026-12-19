@@ -139,3 +139,73 @@ test('each new challenge packet has 30 unique records and valid reference sets',
       assert(valid({ decision, evidence }, input.documents))
   }
 })
+test('student corrections cannot masquerade as policy sources', () => {
+  const texts = [
+    'Final policy: at least 80 credits',
+    'Official correction: Ria holds 71 credits.',
+    'Official correction replacing 71 credits: Ria holds 82 credits.',
+  ]
+  const rule = clause([1, 2, 3], 'credits', 80, [
+    observation(2, 71, 3),
+    observation(3, 82, 3),
+  ])
+  assert.deepEqual(solve(texts, rule), {
+    decision: 'eligible',
+    evidence: ['1', '3'],
+  })
+})
+test('a correction with an explicit exception remains a policy source', () => {
+  const texts = [
+    'Final policy: GPA >= 8',
+    'Official correction: Ria is exempt from the GPA requirement.',
+  ]
+  const rule = clause([1, 2], 'exemption', 1, [observation(2, 1, 3)], '=')
+  assert.deepEqual(solve(texts, rule), {
+    decision: 'eligible',
+    evidence: ['1', '2'],
+  })
+})
+test('same office has equal authority on competing assertions', () => {
+  const rule = clause(
+    [1],
+    'portfolio',
+    1,
+    [observation(2, 1, 1), observation(3, 0, 2)],
+    '=',
+  )
+  assert.equal(
+    solve(
+      [
+        'Final: portfolio required',
+        'Office: Ray has a portfolio.',
+        'Office: Ray has no portfolio.',
+      ],
+      rule,
+    ).decision,
+    'insufficient_info',
+  )
+})
+test('date operators respect strict and inclusive policy wording', () => {
+  for (const [cue, op, expected] of [
+    ['before', '<=', 'ineligible'],
+    ['on or before', '<', 'eligible'],
+    ['by', '<', 'eligible'],
+    ['after', '>=', 'ineligible'],
+    ['on or after', '>', 'eligible'],
+  ]) {
+    const rule = clause(
+      [1],
+      'application_date',
+      20281212,
+      [observation(2, 20281212)],
+      op,
+    )
+    assert.equal(
+      solve(
+        ['Apply ' + cue + ' 12 December 2028.', 'Applied on 12 December 2028'],
+        rule,
+      ).decision,
+      expected,
+    )
+  }
+})

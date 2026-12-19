@@ -1,0 +1,105 @@
+{
+  "suite": "reserve",
+  "tag": "v5",
+  "endpoint": "https://context-x-iota.vercel.app/api/context-war",
+  "mean": {
+    "score": 97.6,
+    "correct": 1,
+    "exact": 0.8,
+    "evidence": 57.6,
+    "invalid": 0,
+    "ms": 1759
+  },
+  "rows": [
+    {
+      "id": "audit-341",
+      "status": 200,
+      "ms": 2063,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "Kzdiwx2",
+          "K1eflip",
+          "K26aoln",
+          "K9ssxn"
+        ]
+      }
+    },
+    {
+      "id": "audit-342",
+      "status": 200,
+      "ms": 1852,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K2vorgp",
+          "Knj5r9t",
+          "K9tu6i"
+        ]
+      }
+    },
+    {
+      "id": "audit-343",
+      "status": 200,
+      "ms": 2022,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "K9uvfd",
+          "Kt7tsbw",
+          "K5wemzv"
+        ]
+      }
+    },
+    {
+      "id": "audit-344",
+      "status": 200,
+      "ms": 1259,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 0,
+      "evidence": 48,
+      "score": 88,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K9vwo8",
+          "Kpd8v8q",
+          "Kuqbvmm"
+        ]
+      }
+    },
+    {
+      "id": "audit-345",
+      "status": 200,
+      "ms": 1599,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "K9wxx3",
+          "Kliny5k"
+        ]
+      }
+    }
+  ]
+}
