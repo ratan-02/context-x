@@ -1,0 +1,192 @@
+{
+  "suite": "blind",
+  "tag": "v4",
+  "endpoint": "https://context-x-iota.vercel.app/api/context-war",
+  "mean": {
+    "score": 99.14285714285714,
+    "correct": 1,
+    "exact": 0.9,
+    "evidence": 59.142857142857146,
+    "invalid": 0,
+    "ms": 1704.3
+  },
+  "rows": [
+    {
+      "id": "audit-231",
+      "status": 200,
+      "ms": 2181,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Kmtgt8h",
+          "Kwemcvo",
+          "K6mzux"
+        ]
+      }
+    },
+    {
+      "id": "audit-232",
+      "status": 200,
+      "ms": 1656,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K6o13s",
+          "Kubnh92",
+          "Ki8xekb"
+        ]
+      }
+    },
+    {
+      "id": "audit-233",
+      "status": 200,
+      "ms": 2781,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "K6p2cn",
+          "Kiyc662"
+        ]
+      }
+    },
+    {
+      "id": "audit-234",
+      "status": 200,
+      "ms": 1681,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K6q3li",
+          "Kpg3ix4",
+          "Kmmhn2q",
+          "Kvvmftz"
+        ]
+      }
+    },
+    {
+      "id": "audit-235",
+      "status": 200,
+      "ms": 1445,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "Kywcbd5",
+          "Kirwpzk",
+          "K6r4ud"
+        ]
+      }
+    },
+    {
+      "id": "audit-236",
+      "status": 200,
+      "ms": 1602,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K2ei5ws",
+          "K6s638"
+        ]
+      }
+    },
+    {
+      "id": "audit-237",
+      "status": 200,
+      "ms": 1135,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "K6t7c3",
+          "K5f81fy"
+        ]
+      }
+    },
+    {
+      "id": "audit-238",
+      "status": 200,
+      "ms": 1279,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 0,
+      "evidence": 51.42857142857143,
+      "score": 91.42857142857143,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "K785yq2",
+          "K4bvqn7",
+          "K6u8ky"
+        ]
+      }
+    },
+    {
+      "id": "audit-239",
+      "status": 200,
+      "ms": 1715,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "K3dl1mw",
+          "K6v9tt"
+        ]
+      }
+    },
+    {
+      "id": "audit-240",
+      "status": 200,
+      "ms": 1568,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "Kz1k5j9",
+          "K6wb2o",
+          "Kehdo1g"
+        ]
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { markNames } from '../lib/identity.js'
 import { prove } from '../lib/proof.js'
-import { challenge, blind } from './challenge.js'
+import { challenge, blind, reserve } from './challenge.js'
 import { valid, normalize } from '../lib/proof.js'
 const observation = (source, value, rank = 2) => ({
   sources: [source],
@@ -129,7 +129,11 @@ test('standalone policy correction replaces threshold source', () => {
   assert.deepEqual(out, { decision: 'ineligible', evidence: ['2', '3'] })
 })
 test('each new challenge packet has 30 unique records and valid reference sets', () => {
-  for (const { input, decision, sets } of [...challenge, ...blind]) {
+  for (const { input, decision, sets } of [
+    ...challenge,
+    ...blind,
+    ...reserve,
+  ]) {
     assert.equal(normalize(input).documents.length, 30)
     for (const evidence of sets)
       assert(valid({ decision, evidence }, input.documents))

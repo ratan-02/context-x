@@ -189,6 +189,21 @@ for (const [name, send, status] of [
   test(name, async () => {
     const stats = {}
     await assert.rejects(analyse(input, { send, stats }), { status })
-    assert.equal(stats.calls, name === 'service' ? 2 : 1)
+    assert.equal(stats.calls, ['service', 'timeout'].includes(name) ? 2 : 1)
   })
 
+test('one timeout then recovery with a new request signal', async () => {
+  let firstSignal
+  const stats = {}
+  const send = async (_, options) => {
+    if (!firstSignal) {
+      firstSignal = options.signal
+      throw new DOMException('timeout', 'TimeoutError')
+    }
+    assert.notEqual(options.signal, firstSignal)
+    const text = JSON.stringify({ clauses: [rule(grade)] })
+    return Response.json({ candidates: [{ content: { parts: [{ text }] } }] })
+  }
+  assert.equal((await analyse(input, { send, stats })).decision, 'eligible')
+  assert.equal(stats.calls, 2)
+})
