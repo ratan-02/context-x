@@ -1,0 +1,163 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "mode": "hybrid",
+  "split": "dev",
+  "mean": {
+    "score": 77.25,
+    "correct": 0.75,
+    "evidence": 47.25,
+    "exact": 0.625,
+    "invalid": 0.125,
+    "ms": 981.125,
+    "tokens": null,
+    "input": null
+  },
+  "rows": [
+    {
+      "id": "nexa-01",
+      "ms": 1224,
+      "calls": 1,
+      "tokens": 599,
+      "input": 399,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D1",
+          "D3",
+          "D5"
+        ]
+      }
+    },
+    {
+      "id": "boundary",
+      "ms": 1111,
+      "calls": 1,
+      "tokens": 1326,
+      "input": 1098,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "partial",
+      "ms": 881,
+      "calls": 1,
+      "tokens": 1323,
+      "input": 1121,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "conflict",
+      "ms": 957,
+      "calls": 1,
+      "tokens": 1342,
+      "input": 1112,
+      "invalid": 0,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 48,
+      "score": 48,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R1",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "independent",
+      "ms": 1207,
+      "calls": 1,
+      "tokens": 1341,
+      "input": 1110,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 0,
+      "evidence": 30,
+      "score": 70,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R1",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "missing",
+      "ms": 1190,
+      "calls": 1,
+      "tokens": 1275,
+      "input": 1108,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "ms": 1152,
+      "calls": 1,
+      "tokens": 1376,
+      "input": 1118,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R4",
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "waiver",
+      "ms": 127,
+      "calls": 1,
+      "invalid": 1,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 0,
+      "score": 0,
+      "error": "Gemini rate limit reached. Retry later."
+    }
+  ]
+}

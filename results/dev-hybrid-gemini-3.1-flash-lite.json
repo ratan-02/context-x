@@ -1,0 +1,172 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "mode": "hybrid",
+  "split": "dev",
+  "mean": {
+    "score": 100,
+    "correct": 1,
+    "evidence": 60,
+    "exact": 1,
+    "invalid": 0,
+    "ms": 1502.625,
+    "tokens": 1329.625,
+    "input": 1114.125
+  },
+  "rows": [
+    {
+      "id": "nexa-01",
+      "ms": 1262,
+      "calls": 1,
+      "tokens": 692,
+      "input": 492,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D1",
+          "D3",
+          "D5"
+        ]
+      }
+    },
+    {
+      "id": "boundary",
+      "ms": 2326,
+      "calls": 1,
+      "tokens": 1419,
+      "input": 1191,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "partial",
+      "ms": 1322,
+      "calls": 1,
+      "tokens": 1448,
+      "input": 1214,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "conflict",
+      "ms": 1248,
+      "calls": 1,
+      "tokens": 1435,
+      "input": 1205,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "independent",
+      "ms": 1542,
+      "calls": 1,
+      "tokens": 1434,
+      "input": 1203,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "ineligible",
+        "evidence": [
+          "R4",
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "missing",
+      "ms": 822,
+      "calls": 1,
+      "tokens": 1368,
+      "input": 1201,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "ms": 1743,
+      "calls": 1,
+      "tokens": 1469,
+      "input": 1211,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R4",
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "waiver",
+      "ms": 1756,
+      "calls": 1,
+      "tokens": 1372,
+      "input": 1196,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R3",
+          "R1"
+        ]
+      }
+    }
+  ]
+}

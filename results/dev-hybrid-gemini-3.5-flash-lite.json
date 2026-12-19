@@ -1,0 +1,164 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "mode": "hybrid",
+  "split": "dev",
+  "mean": {
+    "score": 87.5,
+    "correct": 0.875,
+    "evidence": 52.5,
+    "exact": 0.875,
+    "invalid": 0.125,
+    "ms": 1288.5,
+    "tokens": null,
+    "input": null
+  },
+  "rows": [
+    {
+      "id": "nexa-01",
+      "ms": 1573,
+      "calls": 1,
+      "tokens": 654,
+      "input": 434,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "D1",
+          "D3",
+          "D5"
+        ]
+      }
+    },
+    {
+      "id": "boundary",
+      "ms": 1012,
+      "calls": 1,
+      "tokens": 1381,
+      "input": 1133,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "partial",
+      "ms": 1023,
+      "calls": 1,
+      "tokens": 1372,
+      "input": 1156,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "conflict",
+      "ms": 1035,
+      "calls": 1,
+      "tokens": 1379,
+      "input": 1147,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      }
+    },
+    {
+      "id": "independent",
+      "ms": 2467,
+      "calls": 2,
+      "invalid": 1,
+      "correct": 0,
+      "exact": 0,
+      "evidence": 0,
+      "score": 0,
+      "error": "Gemini request failed (503)."
+    },
+    {
+      "id": "missing",
+      "ms": 779,
+      "calls": 1,
+      "tokens": 1212,
+      "input": 1143,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "insufficient_info",
+        "evidence": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "ms": 992,
+      "calls": 1,
+      "tokens": 1435,
+      "input": 1153,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R4",
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "waiver",
+      "ms": 1427,
+      "calls": 1,
+      "tokens": 1326,
+      "input": 1138,
+      "invalid": 0,
+      "correct": 1,
+      "exact": 1,
+      "evidence": 60,
+      "score": 100,
+      "out": {
+        "decision": "eligible",
+        "evidence": [
+          "R3",
+          "R1"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CONTEXT-X · Evidence Intelligence Engine</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2454da" />
+            <path
+              d="M7 8H13L25 24H19ZM7 24L13 16L16 20L13 24ZM16 12L19 8H25L19 16Z"
+              fill="white"
+            /></svg
+          >CONTEXT-X</strong
+        >
+        <a href="#api">API reference ↘</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Evidence Intelligence Engine</h1>
+      <p>
+        Check placement eligibility against a case file and trace the decision
+        to up to five records.
+      </p>
+      <div class="grid">
+        <form id="form">
+          <div class="bar">
+            <h2>Case file</h2>
+            <button type="button" id="sample" class="link">Load sample</button>
+          </div>
+          <label for="case">Case ID</label
+          ><input required id="case" placeholder="Case identifier" />
+          <label for="question">Question</label
+          ><input
+            required
+            id="question"
+            placeholder="Does the student qualify?"
+          />
+          <div class="bar">
+            <label for="docs">Documents <small>JSON</small></label>
+            <button type="button" id="upload" class="link">
+              ↑ Upload JSON
+            </button>
+          </div>
+          <input type="file" id="file" accept=".json,application/json" hidden />
+          <textarea
+            required
+            id="docs"
+            spellcheck="false"
+            placeholder='[{"id":"…","text":"…"}]'
+          ></textarea>
+          <div id="error" role="alert"></div>
+          <button id="submit">Analyse case <span>→</span></button>
+        </form>
+        <section aria-live="polite">
+          <div class="bar">
+            <h2 id="title">Record preview</h2>
+            <small id="count"></small>
+          </div>
+          <h3 id="decision" hidden></h3>
+          <div id="records"></div>
+          <div id="output" hidden>
+            <div class="bar">
+              <b>JSON response</b
+              ><button class="link" id="copy">Copy JSON</button>
+            </div>
+            <pre></pre>
+          </div>
+          <p id="hint">
+            Analyse the case to see the decision and supporting evidence.
+          </p>
+        </section>
+      </div>
+      <details id="api">
+        <summary>API reference <code>POST /api/context-war</code></summary>
+        <p>
+          Send application/json with a case_id, question and documents array of
+          unique string IDs and text. Use fictional data only. Records are
+          processed by Gemini.
+        </p>
+        <pre>
+{"case_id":"example","question":"Does Ray qualify for Sol?","documents":[{"id":"P","text":"Sol requires a diploma."},{"id":"S","text":"Ray holds a diploma."}]}</pre
+        >
+        <p>
+          Returns eligible, ineligible or insufficient_info with one to five
+          IDs. Errors use a non-200 status and an error message.
+        </p>
+        <pre>{"decision":"eligible","evidence":["P","S"]}</pre>
+      </details>
+      <p id="bench">Synthetic holdout · 8 cases · 100/100 mean score · 1.05 s mean latency</p>
+    </main>
+  </body>
+</html>
+

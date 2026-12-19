@@ -1,0 +1,11 @@
+.env*
+.git/
+node_modules/
+*.md
+tests/
+results/
+*.log
+secrets/
+*.pem
+*.key
+server.js

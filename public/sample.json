@@ -1,0 +1,13 @@
+{
+  "case_id": "nexa-01",
+  "question": "Does Asha qualify for Nexa?",
+  "documents": [
+    {
+      "id": "D1",
+      "text": "Nexa final policy requires CGPA >= 7.0 and zero active backlogs."
+    },
+    { "id": "D2", "text": "Draft policy requires CGPA >= 7.5." },
+    { "id": "D3", "text": "Asha has CGPA 7.2." },
+    { "id": "D5", "text": "Asha has zero active backlogs." }
+  ]
+}

@@ -1,0 +1,1 @@
+Node 24 ESM, no runtime packages. Static public/ and POST api/context-war.js. Keep credentials server-only. Never read raw environment files into logs. Test with npm test. Live npm run evaluate consumes Gemini quota. Keep dev and holdout separate. Record prompt changes and observed results in PROMPTS.md. Preserve exact two-key output and provenance.
