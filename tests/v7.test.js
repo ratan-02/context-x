@@ -280,3 +280,110 @@ test('recoverSiblingConflicts ignores duplicates, different offices, different r
     { decision: 'eligible', evidence: ['D1', 'D7'] },
   )
 })
+
+test('singlePolicyAlternatives cites only one competing final notice for agreed disqualifier (extreme-3 & unseen-413)', () => {
+  // Pattern 1: extreme-3 compound clause with strict datetime cutoff
+  const docs3 = D(
+    'Placement Cell - FINAL notice A, Helion Core 2027 Embedded Drive: requires CGPA >= 7.5, portfolio submitted strictly before 2027-05-12 14:00 IST, and national hackathon rank <= 250.',
+    'Placement Cell - FINAL notice B, Helion Core 2027 Embedded Drive: requires CGPA >= 8.2, portfolio submitted strictly before 2027-05-12 14:00 IST, and national hackathon rank <= 250. Both final notices have equal standing.',
+    'Registrar (official): Vivek Kulkarni (24ME073) CGPA 8.60.',
+    'Academic office (official): Vivek Kulkarni (24ME073) CGPA 7.90.',
+    'Placement portal log (official): Vivek Kulkarni (24ME073) submitted portfolio at 2027-05-12 14:00 IST.',
+  )
+  const plan3 = {
+    clauses: [
+      {
+        policy: [1, 2],
+        any: [
+          {
+            all: [
+              { field: 'CGPA', op: '>=', target: 7.5, observations: [obs(8.6, 3, 2, 'CGPA 8.60'), obs(7.9, 4, 2, 'CGPA 7.90')] },
+              { field: 'portfolio_time', op: '<', target: 202705121400, observations: [obs(202705121400, 5, 2, '2027-05-12 14:00')] },
+            ],
+          },
+          {
+            all: [
+              { field: 'CGPA', op: '>=', target: 8.2, observations: [obs(8.6, 3, 2, 'CGPA 8.60'), obs(7.9, 4, 2, 'CGPA 7.90')] },
+              { field: 'portfolio_time', op: '<', target: 202705121400, observations: [obs(202705121400, 5, 2, '2027-05-12 14:00')] },
+            ],
+          },
+        ],
+      },
+    ],
+  }
+  assert.deepEqual(
+    prove(plan3, docs3, 'Does Vivek Kulkarni (roll 24ME073) qualify?'),
+    { decision: 'ineligible', evidence: ['D1', 'D5'] },
+  )
+
+  // Pattern 2: unseen-413 compound clause with agreed zero active backlogs
+  const docs413 = D(
+    'Placement Cell - FINAL notice A, Trident 2027 Heavy Drive: requires minimum CGPA 7.5 and zero active backlogs.',
+    'Placement Cell - FINAL notice B, Trident 2027 Heavy Drive: requires minimum CGPA 8.0 and zero active backlogs. Both final notices have equal standing.',
+    'Registrar (official): Devika Bose (22XX053) CGPA 7.80.',
+    'Office of Examinations (official): Devika Bose (22XX053) has 1 active backlog.',
+  )
+  const plan413 = {
+    clauses: [
+      {
+        policy: [1, 2],
+        any: [
+          {
+            all: [
+              { field: 'CGPA', op: '>=', target: 8.0, observations: [obs(7.8, 3, 2, 'CGPA 7.80')] },
+              { field: 'active_backlogs', op: '=', target: 0, observations: [obs(1, 4, 2, '1 active backlog')] },
+            ],
+          },
+          {
+            all: [
+              { field: 'CGPA', op: '>=', target: 7.5, observations: [obs(7.8, 3, 2, 'CGPA 7.80')] },
+              { field: 'active_backlogs', op: '=', target: 0, observations: [obs(1, 4, 2, '1 active backlog')] },
+            ],
+          },
+        ],
+      },
+    ],
+  }
+  assert.deepEqual(
+    prove(plan413, docs413, 'Does Devika Bose (roll 22XX053) qualify?'),
+    { decision: 'ineligible', evidence: ['D1', 'D4'] },
+  )
+
+  // Negative guard: disagreeing backlog rules (zero vs at most 1) MUST keep both notices
+  const docsDiffBl = D(
+    'Placement Cell - FINAL notice A: requires CGPA >= 7.5 and zero active backlogs.',
+    'Placement Cell - FINAL notice B: requires CGPA >= 8.0 and at most 1 active backlog.',
+    'Office of Examinations (official): Devika Bose (22XX053) has 1 active backlog.',
+  )
+  const planDiffBl = {
+    clauses: [
+      {
+        policy: [1, 2],
+        any: [{ field: 'active_backlogs', op: '=', target: 0, observations: [obs(1, 3, 2, '1 active backlog')] }],
+      },
+    ],
+  }
+  assert.deepEqual(
+    prove(planDiffBl, docsDiffBl, 'Does Devika Bose (roll 22XX053) qualify?'),
+    { decision: 'ineligible', evidence: ['D1', 'D2', 'D3'] },
+  )
+
+  // Negative guard: disagreeing date operators (before vs on or before) MUST keep both notices
+  const docsDiffOp = D(
+    'Placement Cell - FINAL notice A: portfolio submitted before 2027-05-12 14:00 IST.',
+    'Placement Cell - FINAL notice B: portfolio submitted on or before 2027-05-12 14:00 IST.',
+    'Placement portal log (official): Vivek Kulkarni (24ME073) submitted portfolio at 2027-05-12 14:00 IST.',
+  )
+  const planDiffOp = {
+    clauses: [
+      {
+        policy: [1, 2],
+        any: [{ field: 'portfolio_time', op: '<', target: 202705121400, observations: [obs(202705121400, 3, 2, '2027-05-12 14:00')] }],
+      },
+    ],
+  }
+  assert.deepEqual(
+    prove(planDiffOp, docsDiffOp, 'Does Vivek Kulkarni (roll 24ME073) qualify?'),
+    { decision: 'ineligible', evidence: ['D1', 'D2', 'D3'] },
+  )
+})

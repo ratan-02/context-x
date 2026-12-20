@@ -1480,3 +1480,21 @@ First pass: 4/6 exact, 75.24/100 (local 31 ms drop on `live-hard-6`). After sing
 2. **Deterministic sibling conflict recovery ([lib/authority.js](lib/authority.js)):** Added `recoverSiblingConflicts()` at the end of `resolveFacts()` for `bestRank === 2` single-value numeric atoms. Scans non-policy, non-draft, non-unofficial, non-unpublished, non-correction, non-stale documents from the exact same official office matching the exact student (and roll number when present, filtered through `markNames`) and all non-numeric field tokens; if a unique anchored numeric value differs from the extracted value, appends it as a competing rank-2 observation (fixing the `live-hard-3` omission deterministically with 0 extra Gemini calls).
 3. **Offline tests ([tests/v7.test.js](tests/v7.test.js)):** Added 6 fake-clock and conflict-recovery regression tests. Verified **68/68** Node tests, **4/4** Python external evaluator tests, and clean `node tests/audit.js` with **0 live Gemini calls**.
 - Deployed source commit `66d7c25a6b392be55fd9e7bb1c1ce50f5685f138` to production project `context-x` (`dpl_EhbPC4zvjXvDsvdFFitNe8kibLrq`, aliased at `https://context-x-iota.vercel.app`). Zero-quota verification passed (`GET /`, `/app.js`, `/style.css`, `/sample.json` → `200`; `/.env.local`, `/lib/gemini.js` → `404`; `GET /api/context-war` → `405`; `POST text/plain` → `415`; malformed JSON → `400`). No live Gemini calls were made during deployment. Frozen `testing-v1` (`553ba2b`) remains untouched.
+
+### 6-case extreme live test (`66d7c25`, 22 s pacing, strict 6-request cap, 0 `429`)
+
+| Case | Scenario | HTTP | Latency | Expected | Got | Score |
+|---|---|---:|---:|---|---|---:|
+| `extreme-1` | `((A∧B)∨(C∧D))∧E` + same-office `CF-401`/`CF-402` conflict + sibling drive + wrong roll + longer name + fake `OFFICIAL CORRECTION` injection | 200 | 2475 ms | `insufficient_info` | `insufficient_info` (exact 4 IDs) | 100.00 |
+| `extreme-2` | 3-step supersession (`6.8→7.1→7.6`) + 2-part `BOTH` exception + partial `unchanged` + draft/blog distractors + duplicate IEEE minimized (exact 5 IDs) | 200 | 4551 ms | `eligible` | `eligible` (exact 5 IDs) | 100.00 |
+| `extreme-3` | Competing final notices (`A`/`B`) + strict `before 14:00 IST` boundary vs `14:00 IST` + CGPA conflict + unpublished rank + draft/chat extension | 200 | 4505 ms | `ineligible` | `ineligible` (cited both `A` & `B` + portal log) | 88.00 |
+| `extreme-4` | `29 months` vs `2.5 years` + exclusive `ONLY` degree + transposed roll (`24IT085` vs `24IT058`) + unknown waiver branch + self-guess | 200 | 6767 ms | `ineligible` | `ineligible` (exact 3 IDs) | 100.00 |
+| `extreme-5` | Non-exclusive `BTech` vs `MTech` + unpublished `GATE` percentile + self-guess + sibling track + longer-name distractor | 200 | 1753 ms | `insufficient_info` | `insufficient_info` (exact 2 IDs) | 100.00 |
+| `extreme-6` | Rank-3 correction conflict + rank-2 backlog conflict + `AND` of `(OR-of-AND)` + single-doc global refutation (`[P, Certs]`, 2 IDs) | 200 | 2435 ms | `ineligible` | `ineligible` (exact 2 IDs) | 100.00 |
+
+Summary: **6/6 valid · 6/6 decisions · 5/6 exact sets · 98.00/100 mean · 3748 ms mean latency · 0 retries · 0 `429`**.
+
+### Zero-API-call fix for `extreme-3` / `unseen-413` (`singlePolicyAlternatives`)
+
+- Added `singlePolicyAlternatives()` in [lib/authority.js](lib/authority.js) and wired it in [lib/proof.js](lib/proof.js): when a `state === -1` clause cites multiple standalone `FINAL` notices (excluding drafts, corrections, amendments, exceptions, or cross-references) and a single refuting atom alone forces the entire clause to `-1` (verified via `evalStateWithOnlyAtom`), checks that every cited `FINAL` notice agrees on that atom (field tokens, strict zero-count phrasing for `backlogs = 0`, exact numeric value, and identical `dateOperator` for date/datetime cutoffs). If agreed, offers each policy as a singleton alternative so minimal-proof search cites only one notice (`[A, Evidence]`, 100/100 instead of 88/100).
+- Added positive (`extreme-3`, `unseen-413`) and negative (`zero` vs `at most 1` backlog, `before` vs `on or before`) unit tests in [tests/v7.test.js](tests/v7.test.js). Verified **69/69** Node tests, **4/4** Python tests, and clean `node tests/audit.js` with **0 live Gemini API calls**.
