@@ -1446,3 +1446,36 @@ Run window: 2026-12-19T10:07:27Z → 10:19:05Z. Results were committed at `10653
 - **What happened:** the user signed in to GitHub themselves in the Claude desktop app's built-in browser, and Claude created the fork `rohankanaujia90/context-x` ("main only" default). This session's git credentials belong to `iakashkanaujiya`, which the user asked not to use, so `git push` was not possible. Claude uploaded the files through GitHub's own web upload page in the browser, in a single commit on a new branch based on `testing/claude`, and opened the PR from that flow, base `testing/claude`.
 - **Provenance note:** a web upload cannot replay local commits. The local history (fixture lock `1594d4a` before any API call → results freeze `10653c8` before source reading → reports `9e8c2c4`) is preserved in the git bundle `context-x-claude-my-findings.bundle` delivered to the user. Verify with `git fetch <bundle> my-findings`. `fixtures.json` is byte-identical to the locked version (sha256 `fdf5eb32e0e52309d8d09695b5189ccb84ce521fdab53a581ec784a7ae122f26`).
 - **Not done:** merge, targeting `main`, production deployment, or any action on the official hackathon portal.
+
+
+## Final timeout hardening, PR #2 verification & sibling-conflict fix (20 Dec 2026)
+
+### Actual user requests (condensed where containing pasted prompts)
+
+- Asked to check Codex's latest work on `main` (`ede13c0` model-specific `gemini-3.5-flash-lite` quota fallback, `c7e34e6` live regression log, `a3876ce` appended independent Claude log), review and test PR #2 (`https://github.com/ratan-02/context-x/pull/2`, `af369d8` merged into `origin/main` as `e96545c`) in a separate worktree using mocked responses and fake timers (zero live API calls), and verify both attached screenshots (ChatGPT Dot 30s timeout warning; Klymb Aura.exe submission already saved with the 3 production URLs).
+- Follow-ups (verbatim): “jo issue dot ne btaya vo fix ho gya?”, “live vercel pe krdo na update please”, “ab mera project ready hai na saare issues ko tackle krne ko?”, “jo entries maine yaha daali hai ise chedne ki zarurat nhi na? mtlb ab to vo test kr sakte hai na pura?”, “kya lgta hai kitne marks aa jaenge?”, “mera to mnn kr rha ek chota sa test kr hi lete hai, most difficult situations dena, lekin request 5-10 se jyada mt krna, try kro ek baar”, “jo issue detect hue just usko fix krdo please, abhi api call na krna pr fix krdo”, “push and deploy krdo, aur na prompt.md to update kr rhe na?”.
+
+### PR #2 review & production deployment (`e96545c`)
+
+- Inspected `a3876ce..af369d8`: changed only `lib/gemini.js` (`+6 / -1` lines), empty diff vs merge commit `e96545c`, no changes to decision logic, evidence selection, prompts, response schema, or UI.
+- Verified in detached worktree (`af369d8`, 0 live API calls): `npm test` **62/62**, `python -B tests/test_external.py` **4/4**, and 6 fake-clock timer tests (**6/6**): fast 1-call `200`, fast `503` + 400 ms backoff + retry `200` (1000 ms), 20 s timeout + 12 s retry cut off at 26,000 ms (`504`, caps `[20000, 6000]`), and `< 4 s` remaining skipping retries across `503`, `429` model fallback, and clock skew.
+- Deployed `e96545c` to `context-x` (`dpl_4zST4YRjstPTNuao9u2AzyRSuJaY`, `https://context-x-iota.vercel.app`) and verified all static/error routes with 0 Gemini calls plus HTTP `200` on all 3 submitted Klymb URLs.
+
+### 6-case hard live production smoke test (`e96545c`, 20 s pacing, 0 `429`)
+
+| Case | Scenario | HTTP | Latency | Expected | Got | Score |
+|---|---|---:|---:|---|---|---:|
+| `live-hard-1` | 3-level nested `(A∧(B∨C))∨(D∧E)` + duplicate proof + roll mismatch + namesake + injection | 200 | 2639 ms | `eligible` | `eligible` (exact 3 IDs) | 100 |
+| `live-hard-2` | Compound exception + partial correction (`unchanged`) + unofficial application | 200 | 2000 ms | `eligible` | `eligible` (exact 4 IDs) | 100 |
+| `live-hard-3` | `OR-of-AND` + contested branch (`G-10` rank 320 vs `G-11` rank 485, same office/date) | 200 | 1497 ms | `insufficient_info` | `eligible` (omitted 1 notice) | 51.43 |
+| `live-hard-4` | Unpublished numeric (`RoboCup rank`) + student guess (`"around 45"`) | 200 | 3652 ms | `insufficient_info` | `insufficient_info` (exact 2 IDs) | 100 |
+| `live-hard-5` | Equal-authority CGPA conflict + `17:31` vs `17:30 IST` cutoff + draft extension | 200 | 2215 ms | `ineligible` | `ineligible` (exact 2 IDs) | 100 |
+| `live-hard-6` | `1 year` vs `18 months` + exclusive `"ONLY"` degree + sibling drive + supersession *(1st try local `fetch failed` 31 ms; single rerun passed)* | 200 | 1976 ms | `ineligible` | `ineligible` (exact 3 IDs) | 100 |
+
+First pass: 4/6 exact, 75.24/100 (local 31 ms drop on `live-hard-6`). After single rerun of `live-hard-6` (6 server hits total, 0 `429`): **6/6 valid, 5/6 decisions, 5/6 exact sets, 91.90/100 mean, 2330 ms mean latency**.
+
+### Zero-API-call fixes implemented (`v7`)
+
+1. **Handler-entry shared 26 s deadline ([api/context-war.js](api/context-war.js), [lib/gemini.js](lib/gemini.js)):** Start `deadline = Date.now() + 26000` at handler entry and pass it to `analyse()`. Skip attempt 0 if `left <= 0`, remove `Math.max(1000, ...)` so sub-second remaining budget never overshoots, and skip the 400 ms `5xx` backoff when `deadline - Date.now() - 400 < 4000` (returning `504` immediately).
+2. **Deterministic sibling conflict recovery ([lib/authority.js](lib/authority.js)):** Added `recoverSiblingConflicts()` at the end of `resolveFacts()` for `bestRank === 2` single-value numeric atoms. Scans non-policy, non-draft, non-unofficial, non-unpublished, non-correction, non-stale documents from the exact same official office matching the exact student (and roll number when present, filtered through `markNames`) and all non-numeric field tokens; if a unique anchored numeric value differs from the extracted value, appends it as a competing rank-2 observation (fixing the `live-hard-3` omission deterministically with 0 extra Gemini calls).
+3. **Offline tests ([tests/v7.test.js](tests/v7.test.js)):** Added 6 fake-clock and conflict-recovery regression tests. Verified **68/68** Node tests, **4/4** Python external evaluator tests, and clean `node tests/audit.js` with **0 live Gemini calls**.

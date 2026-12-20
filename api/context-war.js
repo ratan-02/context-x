@@ -5,6 +5,7 @@ const cooldown = makeCooldown()
 const limit = 96000
 let active = 0
 export default async function handler(req, res) {
+  const deadline = Date.now() + 26000
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
   const reply = (code, body) => {
@@ -42,7 +43,7 @@ export default async function handler(req, res) {
     try {
       const stats = {}
       try {
-        reply(200, await analyse(packet, { stats, cooldown }))
+        reply(200, await analyse(packet, { stats, cooldown, deadline }))
       } finally {
         if (stats.quotaScope)
           console.warn('Gemini quota scope', stats.quotaScope)

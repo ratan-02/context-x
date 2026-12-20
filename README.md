@@ -94,7 +94,7 @@ npm run evaluate -- fresh hybrid gemini-3.1-flash-lite
 npm run evaluate -- unseen hybrid gemini-3.1-flash-lite
 ```
 
-62 offline Node tests and 4 Python evaluator tests pass. The audit needs Git and .env.local. Live runs consume quota and write per-case measurements in [results](results). Each original evaluation (`dev`, `holdout`, `fresh`) has eight cases; [unseen](tests/unseen.js) adds 16 difficult 30-record packets designed to test nested logic, compound exceptions, same-name different-roll collisions, time-aware cutoffs, unpublished numeric fields, duration conversions and competing policies. Earlier prompts are recorded in PROMPTS.md.
+68 offline Node tests and 4 Python evaluator tests pass. The audit needs Git and .env.local. Live runs consume quota and write per-case measurements in [results](results). Each original evaluation (`dev`, `holdout`, `fresh`) has eight cases; [unseen](tests/unseen.js) adds 16 difficult 30-record packets designed to test nested logic, compound exceptions, same-name different-roll collisions, time-aware cutoffs, unpublished numeric fields, duration conversions and competing policies. Earlier prompts are recorded in PROMPTS.md.
 
 | Run | Mean /100 | Correct | Evidence /60 | Exact sets | Invalid | Mean ms | Mean tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
